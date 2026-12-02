@@ -1,25 +1,53 @@
 # JavaChats
 
-Paper-only плагин чата для Paper 1.16.5–26.2: локальный и глобальный чат, ЛС, упоминания и AI-модерация.
+Плагин чата для Paper и Folia `1.21–26.3`: локальный и глобальный каналы, личные сообщения, `@упоминания` со звуком и титлом, асинхронная AI-модерация.
+
+## Совместимость
+
+| Параметр | Значение |
+| --- | --- |
+| Ядро | Paper, Folia (`folia-supported: true`) |
+| Minecraft | `1.21 – 26.3` |
+| Java | `21+` |
+| Опционально | `LuckPerms` |
 
 ## Сборка
-
-Сборка использует Gradle wrapper 9.2.1 и JDK 25. Классы плагина компилируются с `--release 8` (bytecode major 52), поэтому JVM выбирается сервером: Java 16 для Paper 1.16.5 и Java 25 для Paper 26.1+.
 
 ```powershell
 .\gradlew.bat clean build
 ```
 
-Универсальный release JAR находится в `build/libs/JavaChats-1.0.jar`. Переместите его в папку `plugins/` сервера.
+Итоговый JAR: `build/libs/JavaChats-2.0.jar`.
 
 ## Команды
 
-- `/javachats reload`
-- `/msg <игрок> <сообщение>`
-- `/aihelper add <plus|minus> <сообщение>`
+| Команда | Действие | Право |
+| --- | --- | --- |
+| `/javachats reload` | Перезагрузить конфиг и профиль локали | `javachats.admin` |
+| `/msg <игрок> <сообщение>` (`/tell`, `/w`) | Отправить личное сообщение | `javachats.msg` |
+| `/aihelper add <plus\|minus> <сообщение>` | Добавить пример для AI-модерации | `javachats.admin` |
 
-LuckPerms необязателен. Укажите `locale: ru` или `locale: en` в корневом `config.yml`, затем выполните `/javachats reload`. Рабочие настройки находятся в `temp/ru` и `temp/en`; в каждой папке лежат `config.yml`, `message.yml`, `AIHELPER.yml` и `AIRULES.yml`. Активный профиль также выгружается в корень папки плагина; редактируйте файлы в `temp/{locale}`, поскольку root-файлы являются копиями.
+## Права
 
-Публичный API и архитектура описаны в `docs/api.md` и `docs/architecture.md`. Перед выпуском нужны runtime smoke-тесты на реальных Paper 1.16.5 и 26.2.
+| Право | Назначение | По умолчанию |
+| --- | --- | --- |
+| `javachats.local.view` | Чтение локального чата | всем |
+| `javachats.local.send` | Отправка в локальный чат | всем |
+| `javachats.global.view` | Чтение глобального чата | всем |
+| `javachats.global.send` | Отправка в глобальный чат | всем |
+| `javachats.msg` | Использование `/msg`, `/tell`, `/w` | всем |
+| `javachats.ai.log` | Просмотр логов AI-модерации | op |
+| `javachats.admin` | Управление плагином и reload | op |
 
-Не добавляйте API-ключи в репозиторий. Используйте локальную конфигурацию сервера и заменяйте раскрытые ключи.
+## Конфигурация
+
+Укажите `locale: ru` или `locale: en` в `plugins/JavaChats/config.yml` и выполните `/javachats reload`.
+
+Профили локалей лежат в `locate/ru` и `locate/en` (`config.yml`, `message.yml`, `AIHELPER.yml`, `AIRULES.yml`). Храните API-ключи только в локальном конфиге сервера.
+
+## Документация
+
+- [Публичный API](docs/apiru.md)
+- [Архитектура](docs/architectureru.md)
+
+[English documentation](README.md)

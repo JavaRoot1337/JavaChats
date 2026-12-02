@@ -1,11 +1,21 @@
-# JavaChats API v2
+# JavaChats API v2.1
 
-Публичная точка входа: `JavaChat#getApi()`.
+Entry points:
+- `ApiProvider.get()` (check availability via `ApiProvider.isAvailable()`)
+- `Bukkit.getServicesManager().load(JavaChatsApi.class)`
 
-`api.chat()` предоставляет операции `publish(ChatRequest)`, `registerFilter(ChatFilter)` и `filters()`. `ChatRequest`, `ChatDecision`, `ChatResult`, `PrivateMessageRequest`, `PrivateMessageResult` и `ModerationResult` — immutable Java 8 classes с record-style accessor-методами и фабриками. `ModerationResult.available()` показывает, был ли получен достоверный ответ провайдера.
+## Services
 
-`publish` можно вызывать из любого потока. Каждый вызов `ChatFilter.inspect` и запуск следующего фильтра выполняются на server thread. Фильтр получает immutable request и возвращает `CompletionStage<ChatDecision>`; его асинхронный callback не должен обращаться к Bukkit state. Исключение, `null` stage или `null` decision завершают публикацию со статусом `UNAVAILABLE`.
+- `api.chat()` (`ChatSvc`) — `publish(ChatReq)`, `registerFilter(ChatFilter)`, `filters()`
+- `api.privateMessages()` (`PmSvc`) — `send(PmReq)` via `EntityScheduler` of sender and target
+- `api.moderation()` (`ModSvc`) — async `moderate(UUID, String)` and `isEnabled()`
 
-`api.privateMessages()` возвращает результаты `SENT`, `RECIPIENT_OFFLINE` или `UNAVAILABLE`. `api.moderation()` асинхронно использует AI providers и возвращает вероятность, правило, найденные слова и optional censored message.
+DTOs `ChatReq`, `ChatDec`, `ChatRes`, `PmReq`, `PmRes`, `ModRes` are immutable Java 21 `record` types. `ModRes.available()` reports whether AI providers were reachable during the check.
 
-Совместимость: Paper-only 1.16.5–26.2, bytecode Java 8. Команды, permissions, aliases, YAML-ключи, `plugin.yml` и LuckPerms soft dependency сохранены. Внутренние concrete-классы и mutable config facade не являются частью API v2.
+## Thread & filter contract
+
+`publish(ChatReq)` and `send(PmReq)` are safe to call from any thread on Paper and Folia. Each `ChatFilter` receives an immutable `ChatReq` and returns `CompletionStage<ChatDec>`. Throwing, returning `null`, or returning a `null` stage completes the publish with `ChatRes.Status.UNAVAILABLE`.
+
+Target: Paper & Folia `1.21–26.3`, Java `21+`, `paper-plugin.yml` (`folia-supported: true`).
+
+[Русская версия](apiru.md)

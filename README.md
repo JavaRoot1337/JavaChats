@@ -1,25 +1,53 @@
 # JavaChats
 
-Paper-only chat plugin for Paper 1.16.5–26.2: local/global chat, private messages, mentions and AI moderation.
+Chat plugin for Paper and Folia `1.21–26.3`: local and global channels, private messages, `@mentions` with sound/title alerts, and async AI moderation.
+
+## Compatibility
+
+| Parameter | Value |
+| --- | --- |
+| Core | Paper, Folia (`folia-supported: true`) |
+| Minecraft | `1.21 – 26.3` |
+| Java | `21+` |
+| Optional | `LuckPerms` |
 
 ## Build
-
-The build uses the included Gradle wrapper 9.2.1 and a JDK 25 toolchain. Plugin classes are compiled with `--release 8` (bytecode major 52), so the server JVM is selected by Paper: Java 16 for Paper 1.16.5 and Java 25 for Paper 26.1+.
 
 ```powershell
 .\gradlew.bat clean build
 ```
 
-The universal release JAR is `build/libs/JavaChats-1.0.jar`. Copy it to the server `plugins/` folder.
+Output JAR: `build/libs/JavaChats-2.0.jar`.
 
 ## Commands
 
-- `/javachats reload`
-- `/msg <player> <message>`
-- `/aihelper add <plus|minus> <message>`
+| Command | Action | Permission |
+| --- | --- | --- |
+| `/javachats reload` | Reload config and active locale | `javachats.admin` |
+| `/msg <player> <message>` (`/tell`, `/w`) | Send private message | `javachats.msg` |
+| `/aihelper add <plus\|minus> <message>` | Add AI training sample | `javachats.admin` |
 
-LuckPerms is optional. Set `locale: ru` or `locale: en` in the root `config.yml`, then run `/javachats reload`. Runtime settings are stored in `temp/ru` and `temp/en`; each folder contains `config.yml`, `message.yml`, `AIHELPER.yml` and `AIRULES.yml`. The active profile is also exported to the plugin data root; edit the files in `temp/{locale}`, because root files are generated copies.
+## Permissions
 
-The public API and architecture are documented in `docs/api.md` and `docs/architecture.md`. Runtime smoke-tests on real Paper 1.16.5 and 26.2 servers are required before release.
+| Permission | Purpose | Default |
+| --- | --- | --- |
+| `javachats.local.view` | Read local chat | all |
+| `javachats.local.send` | Write to local chat | all |
+| `javachats.global.view` | Read global chat | all |
+| `javachats.global.send` | Write to global chat | all |
+| `javachats.msg` | Use `/msg`, `/tell`, `/w` | all |
+| `javachats.ai.log` | View AI moderation alerts | op |
+| `javachats.admin` | Admin commands and reload | op |
 
-Do not commit API keys to configuration. Use a server-local configuration and rotate any key that was exposed.
+## Configuration
+
+Set `locale: ru` or `locale: en` in `plugins/JavaChats/config.yml`, then run `/javachats reload`.
+
+Locale profiles live in `locate/ru` and `locate/en` (`config.yml`, `message.yml`, `AIHELPER.yml`, `AIRULES.yml`). Active profile files are loaded per locale; keep AI API keys only in server-local config.
+
+## Documentation
+
+- [Public API](docs/api.md)
+- [Architecture](docs/architecture.md)
+
+[Русская документация](READMERU.md)
