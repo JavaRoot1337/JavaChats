@@ -79,6 +79,7 @@ public final class GhUpd implements AutoCloseable {
     @Override
     public void close() {
         closed = true;
+        http.shutdownNow();
     }
 
     private Result fetchLatest(String current) {
