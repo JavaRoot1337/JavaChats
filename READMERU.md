@@ -1,13 +1,13 @@
 # JavaChats
 
-Плагин чата для Paper и Folia `1.21–26.3`: локальный и глобальный каналы, личные сообщения, `@упоминания` со звуком и титлом, асинхронная AI-модерация.
+Плагин чата для Paper и Folia `1.21-26.3`: локальный и глобальный каналы, личные сообщения, `@упоминания` со звуком и титлом, асинхронная AI-модерация.
 
 ## Совместимость
 
 | Параметр | Значение |
 | --- | --- |
 | Ядро | Paper, Folia (`folia-supported: true`) |
-| Minecraft | `1.21 – 26.3` |
+| Minecraft | `1.21 - 26.3` |
 | Java | `21+` |
 | Опционально | `LuckPerms` |
 
@@ -17,7 +17,7 @@
 .\gradlew.bat clean build
 ```
 
-Итоговый JAR: `build/libs/JavaChats-2.0.jar`.
+Итоговый JAR: `build/libs/JavaChats-2.0.2.jar`.
 
 ## Команды
 
@@ -43,11 +43,12 @@
 
 Укажите `locale: ru` или `locale: en` в `plugins/JavaChats/config.yml` и выполните `/javachats reload`.
 
-Профили локалей лежат в `locate/ru` и `locate/en` (`config.yml`, `message.yml`, `AIHELPER.yml`, `AIRULES.yml`). Храните API-ключи только в локальном конфиге сервера.
+Профили локалей лежат в `plugins/JavaChats/temp/ru` и `plugins/JavaChats/temp/en` (`config.yml`, `message.yml`, `AIHELPER.yml`, `AIRULES.yml`). При перезагрузке активный профиль копируется в корень папки плагина; храните API-ключи только в локальном конфиге сервера.
 
 ## Документация
 
 - [Публичный API](docs/apiru.md)
 - [Архитектура](docs/architectureru.md)
+- [История изменений](CHANGELOG.md)
 
 [English documentation](README.md)
