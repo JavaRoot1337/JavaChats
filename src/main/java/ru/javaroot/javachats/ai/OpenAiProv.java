@@ -77,7 +77,7 @@ final class OpenAiProv implements AutoCloseable {
         return out;
     }
 
-    private ProvRes parse(String response, String message, Map<String, AiRules.RuleInfo> rules) {
+    ProvRes parse(String response, String message, Map<String, AiRules.RuleInfo> rules) {
         try {
             JsonObject json = gson.fromJson(response, JsonObject.class);
             if (json == null || !json.has("choices") || !json.get("choices").isJsonArray()
