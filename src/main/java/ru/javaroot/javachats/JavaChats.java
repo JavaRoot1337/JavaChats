@@ -143,7 +143,7 @@ public final class JavaChats extends JavaPlugin {
         getLogger().info("JavaChats выключен");
     }
 
-    public boolean reloadConfigs() {
+    public synchronized boolean reloadConfigs() {
         boolean wasUpdateCheck = cfg != null && cfg.updateCheck();
         LocaleMgr.Active active;
         Cfg nextCfg;
