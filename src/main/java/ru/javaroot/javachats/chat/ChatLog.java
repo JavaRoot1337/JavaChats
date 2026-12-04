@@ -32,7 +32,10 @@ public final class ChatLog implements AutoCloseable {
     }
 
     public synchronized void reload(FileConfiguration cfg) {
-        close();
+        ExecutorService prev = detachWriter();
+        if (prev != null) {
+            Thread.ofVirtual().name("JavaChats-chat-log-close").start(() -> shutdownExecutor(prev));
+        }
         if (!cfg.getBoolean("logs.chat.enabled")) {
             return;
         }
@@ -105,21 +108,30 @@ public final class ChatLog implements AutoCloseable {
 
     @Override
     public synchronized void close() {
+        ExecutorService current = detachWriter();
+        if (current != null) {
+            shutdownExecutor(current);
+        }
+    }
+
+    private ExecutorService detachWriter() {
         ExecutorService current = writer;
         writer = null;
-        if (current != null) {
-            current.shutdown();
-            try {
-                if (!current.awaitTermination(2, TimeUnit.SECONDS)) {
-                    current.shutdownNow();
-                }
-            } catch (InterruptedException ex) {
-                current.shutdownNow();
-                Thread.currentThread().interrupt();
-            }
-        }
         logFile = null;
         fileFmt = null;
         timeFmt = null;
+        return current;
+    }
+
+    private static void shutdownExecutor(ExecutorService current) {
+        current.shutdown();
+        try {
+            if (!current.awaitTermination(2, TimeUnit.SECONDS)) {
+                current.shutdownNow();
+            }
+        } catch (InterruptedException ex) {
+            current.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 }
