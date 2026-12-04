@@ -155,7 +155,7 @@ public final class AiSvc implements ModSvc, AutoCloseable {
             return combine(playerId, msg, mVal, gVal, cfg, allFailed);
         });
 
-        return withTimeout(combined, cfg.censorTimeoutSeconds(), mSafe, gSafe)
+        return withTimeout(combined, cfg.censorTimeoutSeconds(), mFuture, gFuture, mSafe, gSafe)
                 .handle((res, err) -> {
                     if (err == null) {
                         return res;
