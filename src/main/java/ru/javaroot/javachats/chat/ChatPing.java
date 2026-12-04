@@ -42,14 +42,17 @@ public final class ChatPing {
         if (cfg == null || !cfg.ping().enabled()) {
             return ids;
         }
+        Set<String> targets = new HashSet<>();
         Matcher matcher = MENTION.matcher(message);
-        while (matcher.find()) {
-            String name = matcher.group(1);
-            for (Player online : Bukkit.getOnlinePlayers()) {
-                if (online.getName().equalsIgnoreCase(name)) {
-                    ids.add(online.getUniqueId());
-                    break;
-                }
+        while (matcher.find() && targets.size() < 16) {
+            targets.add(matcher.group(1).toLowerCase(Locale.ROOT));
+        }
+        if (targets.isEmpty()) {
+            return ids;
+        }
+        for (Player online : Bukkit.getOnlinePlayers()) {
+            if (targets.contains(online.getName().toLowerCase(Locale.ROOT))) {
+                ids.add(online.getUniqueId());
             }
         }
         return ids;
