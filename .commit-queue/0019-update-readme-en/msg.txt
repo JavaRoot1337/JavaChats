@@ -1,1 +1,0 @@
-update english readme for 2.0.2
