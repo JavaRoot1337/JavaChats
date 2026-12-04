@@ -174,6 +174,7 @@ final class AiClient implements AutoCloseable {
             future.completeExceptionally(err);
         }
         pending.clear();
+        http.shutdownNow();
         scheduler.shutdownNow();
     }
 }
