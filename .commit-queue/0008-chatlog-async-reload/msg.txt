@@ -1,0 +1,1 @@
+close previous log writer async on reload

@@ -1,0 +1,1 @@
+update russian readme for 2.0.2

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/ru/javaroot/javachats/JavaChats.java b/src/main/java/ru/javaroot/javachats/JavaChats.java
+index 58ade4e..82c7367 100644
+--- a/src/main/java/ru/javaroot/javachats/JavaChats.java
++++ b/src/main/java/ru/javaroot/javachats/JavaChats.java
+@@ -143,7 +143,7 @@ public final class JavaChats extends JavaPlugin {
+         getLogger().info("JavaChats выключен");
+     }
+ 
+-    public boolean reloadConfigs() {
++    public synchronized boolean reloadConfigs() {
+         boolean wasUpdateCheck = cfg != null && cfg.updateCheck();
+         LocaleMgr.Active active;
+         Cfg nextCfg;

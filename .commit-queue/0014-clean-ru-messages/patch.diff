@@ -1,0 +1,24 @@
+diff --git a/src/main/resources/locate/ru/message.yml b/src/main/resources/locate/ru/message.yml
+index bf74dec..fb85d84 100644
+--- a/src/main/resources/locate/ru/message.yml
++++ b/src/main/resources/locate/ru/message.yml
+@@ -7,7 +7,7 @@ chat:
+ # системные ответы
+ messages:
+   reload: '&aКонфиг перезагружен.' # перезагрузка
+-  reload-failed: '&cОшибка в конфиге — оставлена предыдущая версия.' # ошибка перезагрузки
++  reload-failed: '&cОшибка в конфиге - оставлена предыдущая версия.' # ошибка перезагрузки
+   no-permission: '&cНет прав.' # нет прав
+   cooldown: '&cПодожди перед следующим сообщением.' # кд
+   no-player: '&cИгрок не найден.' # нет игрока
+@@ -23,8 +23,8 @@ messages:
+ 
+ # личные сообщения
+ pm:
+-  sender: '&7(&#FF8B1DВы&7) &8› &7(&#FF8B1D%player%&7) &f— &7%message%' # отправителю
+-  receiver: '&7(&#FF8B1D%player%&7) &8› &7(&#FF8B1DВы&7) &f— &7%message%' # получателю
++  sender: '&7(&#FF8B1DВы&7) &8› &7(&#FF8B1D%player%&7) &f- &7%message%' # отправителю
++  receiver: '&7(&#FF8B1D%player%&7) &8› &7(&#FF8B1DВы&7) &f- &7%message%' # получателю
+   hover: '&7Нажми, чтобы написать в &#FF8B1DЛС' # подсказка при наведении
+ 
+ # упоминания

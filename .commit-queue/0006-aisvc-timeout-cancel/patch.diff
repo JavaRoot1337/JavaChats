@@ -1,0 +1,13 @@
+diff --git a/src/main/java/ru/javaroot/javachats/ai/AiSvc.java b/src/main/java/ru/javaroot/javachats/ai/AiSvc.java
+index 5149363..c0d8cb3 100644
+--- a/src/main/java/ru/javaroot/javachats/ai/AiSvc.java
++++ b/src/main/java/ru/javaroot/javachats/ai/AiSvc.java
+@@ -155,7 +155,7 @@ public final class AiSvc implements ModSvc, AutoCloseable {
+             return combine(playerId, msg, mVal, gVal, cfg, allFailed);
+         });
+ 
+-        return withTimeout(combined, cfg.censorTimeoutSeconds(), mSafe, gSafe)
++        return withTimeout(combined, cfg.censorTimeoutSeconds(), mFuture, gFuture, mSafe, gSafe)
+                 .handle((res, err) -> {
+                     if (err == null) {
+                         return res;

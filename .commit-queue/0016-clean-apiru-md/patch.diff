@@ -1,0 +1,26 @@
+diff --git a/docs/apiru.md b/docs/apiru.md
+index 0491475..af36cf9 100644
+--- a/docs/apiru.md
++++ b/docs/apiru.md
+@@ -6,16 +6,16 @@
+ 
+ ## Сервисы
+ 
+-- `api.chat()` (`ChatSvc`) — `publish(ChatReq)`, `registerFilter(ChatFilter)`, `filters()`
+-- `api.privateMessages()` (`PmSvc`) — `send(PmReq)` через `EntityScheduler` отправителя и получателя
+-- `api.moderation()` (`ModSvc`) — асинхронная проверка `moderate(UUID, String)` и статус `isEnabled()`
++- `api.chat()` (`ChatSvc`) - `publish(ChatReq)`, `registerFilter(ChatFilter)`, `filters()`
++- `api.privateMessages()` (`PmSvc`) - `send(PmReq)` через `EntityScheduler` отправителя и получателя
++- `api.moderation()` (`ModSvc`) - асинхронная проверка `moderate(UUID, String)` и статус `isEnabled()`
+ 
+-Модели `ChatReq`, `ChatDec`, `ChatRes`, `PmReq`, `PmRes`, `ModRes` — неизменяемые `record` на Java 21. `ModRes.available()` отражает доступность AI-провайдеров на момент проверки.
++Модели `ChatReq`, `ChatDec`, `ChatRes`, `PmReq`, `PmRes`, `ModRes` - неизменяемые `record` на Java 21. `ModRes.available()` отражает доступность AI-провайдеров на момент проверки.
+ 
+ ## Контракт потоков и фильтров
+ 
+ `publish(ChatReq)` и `send(PmReq)` безопасны для вызова из любого потока на Paper и Folia. Каждый `ChatFilter` получает неизменяемый `ChatReq` и возвращает `CompletionStage<ChatDec>`. Исключение, `null`-результат или `null`-стадия завершают публикацию со статусом `ChatRes.Status.UNAVAILABLE`.
+ 
+-Совместимость: Paper и Folia `1.21–26.3`, Java `21+`, `paper-plugin.yml` (`folia-supported: true`).
++Совместимость: Paper и Folia `1.21-26.3`, Java `21+`, `paper-plugin.yml` (`folia-supported: true`).
+ 
+ [English version](api.md)

@@ -1,0 +1,12 @@
+diff --git a/src/main/java/ru/javaroot/javachats/upd/GhUpd.java b/src/main/java/ru/javaroot/javachats/upd/GhUpd.java
+index 161c024..95eedf8 100644
+--- a/src/main/java/ru/javaroot/javachats/upd/GhUpd.java
++++ b/src/main/java/ru/javaroot/javachats/upd/GhUpd.java
+@@ -79,6 +79,7 @@ public final class GhUpd implements AutoCloseable {
+     @Override
+     public void close() {
+         closed = true;
++        http.shutdownNow();
+     }
+ 
+     private Result fetchLatest(String current) {

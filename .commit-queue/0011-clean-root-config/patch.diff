@@ -1,0 +1,11 @@
+diff --git a/src/main/resources/config.yml b/src/main/resources/config.yml
+index 1cc1b55..c56785e 100644
+--- a/src/main/resources/config.yml
++++ b/src/main/resources/config.yml
+@@ -1,3 +1,3 @@
+-# поддержка? - t.me/javaroot
+-# основной конфиг
+-locale: ru
++# поддержка - t.me/javaroot
++# основной конфиг
++locale: ru
