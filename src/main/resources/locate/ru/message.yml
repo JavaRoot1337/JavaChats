@@ -51,6 +51,13 @@ join-quit:
     - '&7[&c-&7] &c%player% &7отключился.'
     - '&7[&c-&7] &c%player% &7ушёл из игры.'
 
+# достижения
+advancements:
+  task: '&7[&#55FF55+&7] &f%player% &7получил достижение &#55FF55[%advancement%]'
+  goal: '&7[&#FFAA00*&7] &f%player% &7достиг цели &#FFAA00[%advancement%]'
+  challenge: '&7[&#AA00AA!&7] &f%player% &7выполнил испытание &#AA00AA[%advancement%]'
+  hover: '&7%description%'
+
 # антикапс
 anti-caps:
   title: '&cНе капси.' # предупреждение
