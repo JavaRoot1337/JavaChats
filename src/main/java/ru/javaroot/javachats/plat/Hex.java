@@ -10,10 +10,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class Hex {
+    private static final Pattern BARE_HEX = Pattern.compile("(?i)(?<![&§])(#[0-9a-f]{6})");
     private static final Pattern COLOR_TOKEN = Pattern.compile("(?i)(?:&#[0-9a-f]{6}|&[0-9a-fk-or])");
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.builder()
             .character('&')
             .hexColors()
+            .useUnusualXRepeatedCharacterHexFormat()
             .build();
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
 
@@ -24,7 +26,7 @@ public final class Hex {
         if (raw == null || raw.isEmpty()) {
             return Component.empty();
         }
-        return LEGACY.deserialize(raw);
+        return LEGACY.deserialize(normalize(raw));
     }
 
     public static Component literal(String raw) {
@@ -52,7 +54,7 @@ public final class Hex {
         if (raw == null || raw.isEmpty()) {
             return "";
         }
-        Matcher matcher = COLOR_TOKEN.matcher(raw);
+        Matcher matcher = COLOR_TOKEN.matcher(normalize(raw));
         StringBuilder out = new StringBuilder();
         while (matcher.find()) {
             String token = matcher.group();
@@ -63,6 +65,10 @@ public final class Hex {
             }
         }
         return out.toString();
+    }
+
+    private static String normalize(String raw) {
+        return BARE_HEX.matcher(raw).replaceAll("&$1");
     }
 
     public static Title.Times times(long fadeInMs, long stayMs, long fadeOutMs) {
