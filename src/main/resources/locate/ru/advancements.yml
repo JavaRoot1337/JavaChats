@@ -1,0 +1,13 @@
+# поддержка - t.me/javaroot
+# названия достижений по ключу датапака (namespace:key) или ключу перевода (advancements.*)
+names:
+  "advancements.stellarity.portable_storage": "Переносное хранилище"
+  "minecraft:story/root": "Майнкрафт"
+  "minecraft:story/mine_diamond": "Алмазы!"
+  "minecraft:nether/root": "Незер"
+  "minecraft:end/root": "Энд"
+  "minecraft:end/kill_dragon": "Освободите Энд"
+
+# описания для подсказки при наведении (необязательно)
+descriptions:
+  "advancements.stellarity.portable_storage.description": "Откройте или создайте переносное хранилище из Stellarity"
