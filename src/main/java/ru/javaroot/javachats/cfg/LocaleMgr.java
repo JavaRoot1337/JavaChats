@@ -21,7 +21,7 @@ public final class LocaleMgr {
     private static final String RU_COMMENT = "# поддержка - t.me/javaroot";
     private static final String EN_COMMENT = "# support - t.me/javaroot";
     private static final List<String> LOCALES = List.of("ru", "en");
-    private static final List<String> FILES = List.of("config.yml", "message.yml", "AIRULES.yml", "AIHELPER.yml");
+    private static final List<String> FILES = List.of("config.yml", "message.yml", "advancements.yml", "AIRULES.yml", "AIHELPER.yml");
 
     private final Plugin plug;
 
@@ -38,8 +38,9 @@ public final class LocaleMgr {
         File profileDir = new File(new File(plug.getDataFolder(), "temp"), locale);
         FileConfiguration config = loadYaml(new File(profileDir, "config.yml"));
         FileConfiguration message = loadYaml(new File(profileDir, "message.yml"));
+        FileConfiguration advancements = loadYaml(new File(profileDir, "advancements.yml"));
         syncRoot(profileDir, locale);
-        return new Active(locale, profileDir, config, message);
+        return new Active(locale, profileDir, config, message, advancements);
     }
 
     public FileConfiguration bundledConfig(String locale) {
@@ -163,6 +164,11 @@ public final class LocaleMgr {
         }
     }
 
-    public record Active(String locale, File directory, FileConfiguration config, FileConfiguration message) {
+    public record Active(
+            String locale,
+            File directory,
+            FileConfiguration config,
+            FileConfiguration message,
+            FileConfiguration advancements) {
     }
 }
