@@ -16,6 +16,7 @@ import ru.javaroot.javachats.api.ChatSvc;
 import ru.javaroot.javachats.api.JavaChatsApi;
 import ru.javaroot.javachats.api.ModSvc;
 import ru.javaroot.javachats.api.PmSvc;
+import ru.javaroot.javachats.cfg.AdvCfg;
 import ru.javaroot.javachats.cfg.Cfg;
 import ru.javaroot.javachats.cfg.LocaleMgr;
 import ru.javaroot.javachats.cfg.LogCfg;
@@ -28,6 +29,7 @@ import ru.javaroot.javachats.cmd.AiCmd;
 import ru.javaroot.javachats.cmd.JavaChatsCmd;
 import ru.javaroot.javachats.cmd.MsgCmd;
 import ru.javaroot.javachats.hook.MetaHook;
+import ru.javaroot.javachats.list.AdvList;
 import ru.javaroot.javachats.list.ChatList;
 import ru.javaroot.javachats.list.ConnList;
 import ru.javaroot.javachats.plat.Exec;
@@ -55,6 +57,7 @@ public final class JavaChats extends JavaPlugin {
 
     private volatile Cfg cfg;
     private volatile Msg msg;
+    private volatile AdvCfg advCfg;
 
     @Override
     public void onEnable() {
@@ -113,6 +116,7 @@ public final class JavaChats extends JavaPlugin {
 
         pm.registerEvents(new ChatList(chat), this);
         pm.registerEvents(new ConnList(() -> cfg, () -> msg, chat), this);
+        pm.registerEvents(new AdvList(() -> cfg, () -> msg, () -> advCfg), this);
         new Metrics(this, BSTATS_ID);
 
         if (cfg.updateCheck()) {
@@ -148,13 +152,16 @@ public final class JavaChats extends JavaPlugin {
         LocaleMgr.Active active;
         Cfg nextCfg;
         Msg nextMsg;
+        AdvCfg nextAdv;
         try {
             reloadConfig();
             active = localeMgr.load();
             addDefaults(active.config(), active.locale(), "config.yml");
             addDefaults(active.message(), active.locale(), "message.yml");
+            addDefaults(active.advancements(), active.locale(), "advancements.yml");
             nextCfg = Cfg.from(active.config());
             nextMsg = Msg.from(active.message());
+            nextAdv = AdvCfg.from(active.advancements());
             nextCfg.validate();
             nextMsg.validate();
         } catch (RuntimeException ex) {
@@ -166,6 +173,7 @@ public final class JavaChats extends JavaPlugin {
         }
         cfg = nextCfg;
         msg = nextMsg;
+        advCfg = nextAdv;
         logs.reload(active.config());
         if (chatLog != null) {
             chatLog.reload(active.config());
