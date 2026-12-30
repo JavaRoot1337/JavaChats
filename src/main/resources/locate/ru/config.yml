@@ -44,6 +44,10 @@ join-quit:
   quit:
     enable: true # выход
 
+# достижения
+advancements:
+  enable: true # своё отображение достижений в чате
+
 # антикапс
 settings:
   anti-caps-percent: 75 # процент капса
