@@ -1,0 +1,13 @@
+# support - t.me/javaroot
+# advancement titles by datapack key (namespace:key) or translation key (advancements.*)
+names:
+  "advancements.stellarity.portable_storage": "Portable Storage"
+  "minecraft:story/root": "Minecraft"
+  "minecraft:story/mine_diamond": "Diamonds!"
+  "minecraft:nether/root": "The Nether"
+  "minecraft:end/root": "The End"
+  "minecraft:end/kill_dragon": "Free the End"
+
+# descriptions for hover tooltip (optional)
+descriptions:
+  "advancements.stellarity.portable_storage.description": "Open or craft a portable storage from Stellarity"

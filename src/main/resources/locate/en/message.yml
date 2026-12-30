@@ -1,4 +1,4 @@
-# support? - t.me/javaroot
+# support - t.me/javaroot
 # formats
 chat:
   local: '&7[&#F8AE5Bʟ&7] &f%prefix% &#F8AE5B%player% &f%suffix%&#F8AE5B:&f %message%' # local
@@ -51,13 +51,20 @@ join-quit:
     - '&7[&c-&7] &c%player% &7disconnected.'
     - '&7[&c-&7] &7We will miss &c%player%&7.'
 
+# advancements
+advancements:
+  task: '&7[&#55FF55+&7] &f%player% &7made the advancement &#55FF55[%advancement%]'
+  goal: '&7[&#FFAA00*&7] &f%player% &7reached the goal &#FFAA00[%advancement%]'
+  challenge: '&7[&#AA00AA!&7] &f%player% &7completed the challenge &#AA00AA[%advancement%]'
+  hover: '&7%description%'
+
 # caps
 anti-caps:
   title: '&cDo not use caps' # warning
 
 # spam
 anti-spam:
-  subtitle: '&cNO SPAM!!!' # warning
+  subtitle: '&cNo spam.' # warning
 
 # repeats
 anti-repeat: '&cDo not repeat messages!' # warning
