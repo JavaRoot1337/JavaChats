@@ -17,7 +17,8 @@ public final class Msg {
             "ai-helper.log-message", "ai-helper.log-result", "ai-helper.verdict-punished",
             "ai-helper.verdict-clean", "ai-helper.error", "ai-helper.subtitle",
             "ai-helper.added-message", "ai-helper.already-added", "ai-helper.disabled",
-            "ai-helper.usage-aihelper", "messages.update-available");
+            "ai-helper.usage-aihelper", "messages.update-available",
+            "advancements.task", "advancements.goal", "advancements.challenge", "advancements.hover");
     private static final List<String> LIST_PATHS = List.of("join-quit.join", "join-quit.quit");
 
     private final Map<String, String> values;
