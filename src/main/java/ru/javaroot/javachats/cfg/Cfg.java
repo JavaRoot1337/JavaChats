@@ -10,6 +10,7 @@ public record Cfg(
         Channel global,
         Ping ping,
         JoinQuit joinQuit,
+        boolean advancementsEnabled,
         AntiCaps antiCaps,
         AntiSpam antiSpam,
         boolean antiRepeat,
@@ -34,6 +35,7 @@ public record Cfg(
                 new JoinQuit(
                         cfg.getBoolean("join-quit.join.enable"),
                         cfg.getBoolean("join-quit.quit.enable")),
+                cfg.getBoolean("advancements.enable", true),
                 new AntiCaps(
                         cfg.getInt("settings.anti-caps-percent"),
                         cfg.getInt("settings.anti-caps-min-length"),
