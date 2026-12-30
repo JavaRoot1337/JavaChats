@@ -51,6 +51,13 @@ join-quit:
     - '&7[&c-&7] &c%player% &7disconnected.'
     - '&7[&c-&7] &7We will miss &c%player%&7.'
 
+# advancements
+advancements:
+  task: '&7[&#55FF55+&7] &f%player% &7made the advancement &#55FF55[%advancement%]'
+  goal: '&7[&#FFAA00*&7] &f%player% &7reached the goal &#FFAA00[%advancement%]'
+  challenge: '&7[&#AA00AA!&7] &f%player% &7completed the challenge &#AA00AA[%advancement%]'
+  hover: '&7%description%'
+
 # caps
 anti-caps:
   title: '&cDo not use caps' # warning
