@@ -44,6 +44,10 @@ join-quit:
   quit:
     enable: true # quit
 
+# advancements
+advancements:
+  enable: true # custom advancement chat display
+
 # anti-caps
 settings:
   anti-caps-percent: 75 # caps percentage
